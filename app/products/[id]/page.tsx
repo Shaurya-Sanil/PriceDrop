@@ -1,22 +1,14 @@
-import { FC } from "react";
-import Modal from "@/components/Modal";
-import PriceInfoCard from "@/components/PriceInfoCard";
-import ProductCard from "@/components/ProductCard";
+import { redirect } from "next/navigation";
 import { getProductById, getSimilarProducts } from "@/lib/actions";
-import { formatNumber } from "@/lib/utils";
 import { Product } from "@/types";
+import Modal from "@/components/Modal";
+import ProductCard from "@/components/ProductCard";
+import PriceInfoCard from "@/components/PriceInfoCard";
+import { formatNumber } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
-type PageProps = {
-  params: {
-    id: string;
-  };
-};
-
-const ProductDetails = async ({ params }: { params: { id: string } }) => {
-  // use params.id safely
+const ProductDetails = async ({ params }: any) => {
   const { id } = params;
 
   const product: Product = await getProductById(id);
