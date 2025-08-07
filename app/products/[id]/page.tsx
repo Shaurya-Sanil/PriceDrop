@@ -15,7 +15,8 @@ type PageProps = {
   };
 };
 
-const ProductDetails: FC<PageProps> = async ({ params }) => {
+const ProductDetails = async ({ params }: { params: { id: string } }) => {
+  // use params.id safely
   const { id } = params;
 
   const product: Product = await getProductById(id);
