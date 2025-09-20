@@ -51,7 +51,8 @@ export async function GET(request: Request) {
 
           const product: Product = {
             ...scrapedProduct,
-            title: scrapedProduct.title || currentProduct.title, // Fallback to current title if scraped title is undefined
+            title: scrapedProduct.title || currentProduct.title,
+            description: scrapedProduct.description || currentProduct.description,
             priceHistory: updatedPriceHistory,
             lowestPrice: getLowestPrice(updatedPriceHistory),
             highestPrice: getHighestPrice(updatedPriceHistory),
