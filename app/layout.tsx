@@ -11,8 +11,40 @@ const spaceGrotesk = Space_Grotesk({
  })
 
 export const metadata: Metadata = {
-  title: 'Pricewise',
-  description: 'Track product prices effortlessly and save money on your online shopping.',
+  title: 'PriceDrop - Smart Amazon Price Tracker',
+  description: 'Track Amazon product prices effortlessly and get instant email alerts when prices drop. Save money with intelligent price monitoring and notifications for your favorite products.',
+  keywords: 'PriceDrop, Amazon price tracker, price monitoring, price alerts, shopping deals, price drop notifications, Amazon deals, price history, save money shopping',
+  authors: [{ name: 'Shaurya Sanil' }],
+  creator: 'Shaurya Sanil',
+  publisher: 'PriceDrop',
+  openGraph: {
+    title: 'PriceDrop - Smart Amazon Price Tracker',
+    description: 'Track Amazon product prices effortlessly and get instant email alerts when prices drop. Save money with intelligent price monitoring.',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'PriceDrop',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'PriceDrop - Smart Amazon Price Tracker',
+    description: 'Track Amazon prices and save money with instant price drop alerts',
+    creator: '@ShauryaSanil',
+  },
+  metadataBase: new URL('https://pricedrop.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+      'max-snippet': -1,
+    },
+  },
 }
 
 export default function RootLayout({
