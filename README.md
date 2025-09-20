@@ -22,7 +22,7 @@ Track Amazon product prices effortlessly and get instant email alerts when price
 - **Web Scraping**: Puppeteer (Chrome automation)
 - **Email Service**: Nodemailer with Gmail
 - **Database**: MongoDB with Mongoose ODM
-- **Deployment**: Vercel (recommended)
+- **Deployment**: Vercel
 
 ## 🚀 Quick Start
 
@@ -133,13 +133,12 @@ pricedrop/
 - Built by [Shaurya Sanil](https://shauryasanil.vercel.app)
 - Inspired by the need to save money on online shopping
 - Powered by Next.js and the amazing open-source community
-- Project by JSMastery
 
 ## 📞 Support
 
 - **Website**: pricedrop.updates.vercel.app
 - **Email**: sanilshaurya06@gmail.com
-
+- Project build on JSmastery guide
 ---
 
 ⭐ **Star this repository if you found it helpful!**
