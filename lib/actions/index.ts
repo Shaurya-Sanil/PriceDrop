@@ -5,7 +5,7 @@ import Product from "../models/product.model";
 import { connectToDB } from "../mongoose";
 import { scrapeAmazonProduct } from "../scraper";
 import { getAveragePrice, getHighestPrice, getLowestPrice } from "../utils";
-import { User } from "@/types";
+import { User, Product as ProductType } from "@/types";
 import { generateEmailBody, sendEmail } from "../nodemailer";
 
 export async function scrapeAndStoreProduct(productUrl: string) {
@@ -49,7 +49,7 @@ export async function scrapeAndStoreProduct(productUrl: string) {
   }
 }
 
-export async function getProductById(productId: string) {
+export async function getProductById(productId: string): Promise<ProductType | null> {
   try {
     connectToDB();
 
@@ -60,36 +60,39 @@ export async function getProductById(productId: string) {
     return product;
   } catch (error) {
     console.log(error);
+    return null;
   }
 }
 
-export async function getAllProducts() {
+export async function getAllProducts(): Promise<ProductType[]> {
   try {
     connectToDB();
 
     const products = await Product.find();
 
-    return products;
+    return products || [];
   } catch (error) {
     console.log(error);
+    return [];
   }
 }
 
-export async function getSimilarProducts(productId: string) {
+export async function getSimilarProducts(productId: string): Promise<ProductType[]> {
   try {
     connectToDB();
 
     const currentProduct = await Product.findById(productId);
 
-    if(!currentProduct) return null;
+    if(!currentProduct) return [];
 
     const similarProducts = await Product.find({
       _id: { $ne: productId },
     }).limit(3);
 
-    return similarProducts;
+    return similarProducts || [];
   } catch (error) {
     console.log(error);
+    return [];
   }
 }
 
