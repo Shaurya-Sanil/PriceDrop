@@ -9,13 +9,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 
-type Props = {
+interface PageProps {
   params: {
-    id: string
-  }
+    id: string;
+  };
+  searchParams: Record<string, string | string[] | undefined>;
 }
 
-const ProductDetails = async ({ params }: Props) => {
+const ProductDetails = async ({ params, searchParams }: PageProps) => {
   const product: Product = await getProductById(params.id);
 
   if (!product) redirect('/')
