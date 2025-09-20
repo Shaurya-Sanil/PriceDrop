@@ -5,24 +5,46 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import SiteLikeFooter from '@/components/SiteLikeFooter'
 
 const inter = Inter({ subsets: ['latin'] })
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
+const spaceGrotesk = Space_Grotesk({ 
+  subsets: ['latin'], 
   weight: ['300', '400', '500', '600', '700']
-})
+ })
 
 export const metadata: Metadata = {
-  title: 'PriceDrop - Smart Amazon Price Tracking & Alerts',
-  description: 'Track Amazon product prices automatically and get instant alerts when prices drop. Save money with PriceDrop - your personal shopping assistant.',
-  keywords: 'price tracking, Amazon price alerts, price drop notifications, shopping deals, save money shopping, PriceDrop, price comparison',
+  title: 'PriceDrop - Smart Amazon Price Tracker',
+  description: 'Track Amazon product prices effortlessly and get instant email alerts when prices drop. Save money with intelligent price monitoring and notifications for your favorite products.',
+  keywords: 'PriceDrop, Amazon price tracker, price monitoring, price alerts, shopping deals, price drop notifications, Amazon deals, price history, save money shopping',
+  authors: [{ name: 'Shaurya Sanil' }],
+  creator: 'Shaurya Sanil',
+  publisher: 'PriceDrop',
   openGraph: {
-    title: 'PriceDrop - Smart Amazon Price Tracking & Alerts',
-    description: 'Track Amazon product prices automatically and get instant alerts when prices drop.',
+    title: 'PriceDrop - Smart Amazon Price Tracker',
+    description: 'Track Amazon product prices effortlessly and get instant email alerts when prices drop. Save money with intelligent price monitoring.',
     type: 'website',
+    locale: 'en_US',
     siteName: 'PriceDrop',
   },
-  robots: 'index, follow',
-  viewport: 'width=device-width, initial-scale=1',
-  themeColor: '#2563eb',
+  twitter: {
+    card: 'summary_large_image',
+    title: 'PriceDrop - Smart Amazon Price Tracker',
+    description: 'Track Amazon prices and save money with instant price drop alerts',
+    creator: '@ShauryaSanil',
+  },
+  metadataBase: new URL('https://pricedrop.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+      'max-snippet': -1,
+    },
+  },
 }
 
 export default function RootLayout({
