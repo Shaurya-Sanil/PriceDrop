@@ -6,7 +6,7 @@ import ProductCard from "@/components/ProductCard"
 import TrackedProductsSearch from "@/components/TrackedProductsSearch"
 
 const Home = async () => {
-  const allProducts = await getAllProducts();
+  const allProducts = await getAllProducts() || [];
   const plainProducts = allProducts.map(product => JSON.parse(JSON.stringify(product)));
 
   return (
