@@ -9,19 +9,24 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 
-const ProductDetails = async (props: { params: { id: string } }) => {
-  const { id } = await props.params;
-  const product: Product = await getProductById(id);
+type Props = {
+  params: {
+    id: string
+  }
+}
 
-  if(!product) redirect('/')
+const ProductDetails = async ({ params }: Props) => {
+  const product: Product = await getProductById(params.id);
 
-  const similarProducts = await getSimilarProducts(id);
+  if (!product) redirect('/')
+
+  const similarProducts = await getSimilarProducts(params.id);
 
   return (
     <div className="product-container">
       <div className="flex gap-28 xl:flex-row flex-col">
         <div className="product-image">
-          <Image 
+          <Image
             src={product.image}
             alt={product.title}
             width={580}
@@ -48,7 +53,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
 
             <div className="flex items-center gap-3">
               <div className="product-hearts">
-                <Image 
+                <Image
                   src="/assets/icons/red-heart.svg"
                   alt="heart"
                   width={20}
@@ -61,7 +66,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
               </div>
 
               <div className="p-2 bg-white-200 rounded-10">
-                <Image 
+                <Image
                   src="/assets/icons/bookmark.svg"
                   alt="bookmark"
                   width={20}
@@ -70,7 +75,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
               </div>
 
               <div className="p-2 bg-white-200 rounded-10">
-                <Image 
+                <Image
                   src="/assets/icons/share.svg"
                   alt="share"
                   width={20}
@@ -93,7 +98,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
             <div className="flex flex-col gap-4">
               <div className="flex gap-3">
                 <div className="product-stars">
-                  <Image 
+                  <Image
                     src="/assets/icons/star.svg"
                     alt="star"
                     width={16}
@@ -105,7 +110,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
                 </div>
 
                 <div className="product-reviews">
-                  <Image 
+                  <Image
                     src="/assets/icons/comment.svg"
                     alt="comment"
                     width={16}
@@ -126,22 +131,22 @@ const ProductDetails = async (props: { params: { id: string } }) => {
 
           <div className="my-7 flex flex-col gap-5">
             <div className="flex gap-5 flex-wrap">
-              <PriceInfoCard 
+              <PriceInfoCard
                 title="Current Price"
                 iconSrc="/assets/icons/price-tag.svg"
                 value={`${product.currency} ${formatNumber(product.currentPrice)}`}
               />
-              <PriceInfoCard 
+              <PriceInfoCard
                 title="Average Price"
                 iconSrc="/assets/icons/chart.svg"
                 value={`${product.currency} ${formatNumber(product.averagePrice)}`}
               />
-              <PriceInfoCard 
+              <PriceInfoCard
                 title="Highest Price"
                 iconSrc="/assets/icons/arrow-up.svg"
                 value={`${product.currency} ${formatNumber(product.highestPrice)}`}
               />
-              <PriceInfoCard 
+              <PriceInfoCard
                 title="Lowest Price"
                 iconSrc="/assets/icons/arrow-down.svg"
                 value={`${product.currency} ${formatNumber(product.lowestPrice)}`}
@@ -149,7 +154,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
             </div>
           </div>
 
-          <Modal productId={id} />
+          <Modal productId={params.id} />
         </div>
       </div>
 
@@ -165,7 +170,7 @@ const ProductDetails = async (props: { params: { id: string } }) => {
         </div>
 
         <button className="btn w-fit mx-auto flex items-center justify-center gap-3 min-w-[200px]">
-          <Image 
+          <Image
             src="/assets/icons/bag.svg"
             alt="check"
             width={22}

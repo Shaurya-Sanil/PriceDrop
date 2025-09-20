@@ -5,10 +5,10 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import SiteLikeFooter from '@/components/SiteLikeFooter'
 
 const inter = Inter({ subsets: ['latin'] })
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ['latin'], 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700']
- })
+})
 
 export const metadata: Metadata = {
   title: 'PriceDrop - Smart Amazon Price Tracker',
@@ -43,6 +43,15 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-video-preview': -1,
       'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: '/assets/icons/logo.svg',
+    shortcut: '/assets/icons/logo.svg',
+    apple: '/assets/icons/logo.svg',
+    other: {
+      rel: 'apple-touch-icon-precomposed',
+      url: '/assets/icons/logo.svg',
     },
   },
 }
