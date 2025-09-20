@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 
 import { getLowestPrice, getHighestPrice, getAveragePrice, getEmailNotifType } from "@/lib/utils";
 import { connectToDB } from "@/lib/mongoose";
-import Product from "@/lib/models/product.model";
+import ProductModel from "@/lib/models/product.model";
 import { scrapeAmazonProduct } from "@/lib/scraper";
 import { generateEmailBody, sendEmail } from "@/lib/nodemailer";
+import { Product } from "@/types";
 
 export const maxDuration = 300; // This function can run for a maximum of 300 seconds
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export async function GET(request: Request) {
     console.log('🔄 Starting cron job...');
     connectToDB();
 
-    const products = await Product.find({});
+    const products = await ProductModel.find({});
 
     if (!products || products.length === 0) {
       console.log('❌ No products found in database');
@@ -29,10 +30,10 @@ export async function GET(request: Request) {
 
     // ======================== 1 SCRAPE LATEST PRODUCT DETAILS & UPDATE DB
     const updatedProducts = await Promise.all(
-      products.map(async (currentProduct) => {
+      products.map(async (currentProduct: Product) => {
         try {
           console.log(`🔍 Scraping product: ${currentProduct.title}`);
-          
+
           // Scrape product
           const scrapedProduct = await scrapeAmazonProduct(currentProduct.url);
 
@@ -58,7 +59,7 @@ export async function GET(request: Request) {
           };
 
           // Update Products in DB
-          const updatedProduct = await Product.findOneAndUpdate(
+          const updatedProduct = await ProductModel.findOneAndUpdate(
             {
               url: product.url,
             },
@@ -84,18 +85,18 @@ export async function GET(request: Request) {
               title: updatedProduct.title,
               url: updatedProduct.url,
             };
-            
+
             // Construct emailContent
             const emailContent = await generateEmailBody(productInfo, emailNotifType);
-            
+
             // Get array of user emails
             const userEmails = updatedProduct.users.map((user: any) => user.email);
-            
+
             console.log(`📬 Sending ${emailNotifType} email to ${userEmails.length} users for ${currentProduct.title}`);
-            
+
             // Send email notification
             await sendEmail(emailContent, userEmails);
-            
+
             console.log(`✅ Email sent successfully for ${currentProduct.title}`);
           } else {
             console.log(`ℹ️ No email sent for ${currentProduct.title} - No notification type or no users`);
@@ -109,8 +110,8 @@ export async function GET(request: Request) {
       })
     );
 
-    const successfulUpdates = updatedProducts.filter(p => p !== null);
-    
+    const successfulUpdates = updatedProducts.filter((p: Product | null): p is Product => p !== null);
+
     console.log(`✅ Cron job completed. Successfully processed ${successfulUpdates.length}/${products.length} products`);
 
     return NextResponse.json({
