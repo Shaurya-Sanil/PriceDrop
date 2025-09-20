@@ -74,8 +74,19 @@ export async function GET(request: Request) {
           }
 
           // ======================== 2 CHECK EACH PRODUCT'S STATUS & SEND EMAIL ACCORDINGLY
+          const scrapedProductWithDefaults: Product = {
+            ...scrapedProduct,
+            title: scrapedProduct.title || currentProduct.title,
+            description: scrapedProduct.description || currentProduct.description,
+            priceHistory: [],
+            lowestPrice: scrapedProduct.currentPrice,
+            highestPrice: scrapedProduct.currentPrice,
+            averagePrice: scrapedProduct.currentPrice,
+            isOutOfStock: scrapedProduct.isOutOfStock || false
+          };
+
           const emailNotifType = getEmailNotifType(
-            scrapedProduct,
+            scrapedProductWithDefaults,
             currentProduct
           );
 
