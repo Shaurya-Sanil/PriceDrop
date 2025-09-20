@@ -13,10 +13,10 @@ const Home = async () => {
     <>
       <section className="px-6 md:px-20 py-24">
         <div className="flex max-xl:flex-col gap-16">
-          <div className="flex flex-col justify-center"> 
+          <div className="flex flex-col justify-center">
             <p className="small-text">
-              Track Prices, Save Money:
-              <Image 
+              Smart Shopping Starts Here:
+              <Image
                 src="/assets/icons/arrow-right.svg"
                 alt="arrow-right"
                 width={16}
@@ -25,7 +25,7 @@ const Home = async () => {
             </p>
 
             <h1 className="head-text">
-              Never Miss a
+              Never miss a
               <span className="text-primary"> PriceDrop</span>
             </h1>
 
@@ -44,7 +44,7 @@ const Home = async () => {
 
       <section className="trending-section" id="tracked-products">
         <h2 className="section-text">Currently Tracking Products</h2>
-        
+
         <TrackedProductsSearch products={plainProducts} />
       </section>
     </>

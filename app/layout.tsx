@@ -5,14 +5,24 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import SiteLikeFooter from '@/components/SiteLikeFooter'
 
 const inter = Inter({ subsets: ['latin'] })
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ['latin'], 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700']
- })
+})
 
 export const metadata: Metadata = {
-  title: 'Pricewise',
-  description: 'Track product prices effortlessly and save money on your online shopping.',
+  title: 'PriceDrop - Smart Amazon Price Tracking & Alerts',
+  description: 'Track Amazon product prices automatically and get instant alerts when prices drop. Save money with PriceDrop - your personal shopping assistant.',
+  keywords: 'price tracking, Amazon price alerts, price drop notifications, shopping deals, save money shopping, PriceDrop, price comparison',
+  openGraph: {
+    title: 'PriceDrop - Smart Amazon Price Tracking & Alerts',
+    description: 'Track Amazon product prices automatically and get instant alerts when prices drop.',
+    type: 'website',
+    siteName: 'PriceDrop',
+  },
+  robots: 'index, follow',
+  viewport: 'width=device-width, initial-scale=1',
+  themeColor: '#2563eb',
 }
 
 export default function RootLayout({
