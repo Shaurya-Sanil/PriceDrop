@@ -67,8 +67,6 @@ Track Amazon product prices effortlessly and get instant email alerts when price
    npm run dev
    ```
 
-5. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 📖 How to Use
 
@@ -96,7 +94,7 @@ Track Amazon product prices effortlessly and get instant email alerts when price
 
 ### Email Notifications
 
-Configure email settings in `lib/nodemailer/index.ts`:
+You can Configure email settings in `lib/nodemailer/index.ts`:
 
 - Update Gmail credentials
 - Modify notification thresholds
@@ -104,8 +102,8 @@ Configure email settings in `lib/nodemailer/index.ts`:
 
 ### Price Monitoring
 
-Adjust scraping settings in `lib/scraper/index.ts`:
-
+You can Adjust scraping settings in `lib/scraper/index.ts`:
+here you can 
 - Change monitoring frequency
 - Update selectors for different Amazon regions
 - Modify price extraction logic
@@ -127,18 +125,11 @@ pricedrop/
 ├── public/               # Static assets
 └── types/                # TypeScript types
 ```
-
-## 🙏 Acknowledgments
-
 - Built by [Shaurya Sanil](https://shauryasanil.vercel.app)
-- Inspired by the need to save money on online shopping
-- Powered by Next.js and the amazing open-source community
+
 
 ## 📞 Support
 
 - **Website**: pricedrop.updates.vercel.app
 - **Email**: sanilshaurya06@gmail.com
-- Project build on JSmastery guide
----
-
-⭐ **Star this repository if you found it helpful!**
+- Project build on JSmastery guide ( used puppeteer open source web scraper instead of brightdata which is paid ) 
