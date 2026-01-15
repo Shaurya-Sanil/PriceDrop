@@ -30,7 +30,7 @@ const Home = async () => {
             </h1>
 
             <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-              Paste any Amazon product link and we'll track its price for you. Get instant email alerts when prices drop, items come back in stock, or discounts exceed 40%. Save money on every purchase.
+              Paste any Amazon product link and PriceDrop will track its price for you. Get instant email alerts when prices drop, items come back in stock, or discounts exceed 40%. Save money on every purchase.
             </p>
 
             <div className="mt-8">
