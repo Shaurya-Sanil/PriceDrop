@@ -14,7 +14,7 @@ export const revalidate = 0;
 export async function GET(request: Request) {
   try {
     console.log('🔄 Starting cron job...');
-    connectToDB();
+    await connectToDB();
 
     const products = await ProductModel.find({});
 
