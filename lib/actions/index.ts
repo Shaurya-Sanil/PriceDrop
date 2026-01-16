@@ -9,20 +9,20 @@ import { User, Product as ProductType } from "@/types";
 import { generateEmailBody, sendEmail } from "../nodemailer";
 
 export async function scrapeAndStoreProduct(productUrl: string) {
-  if(!productUrl) return;
+  if (!productUrl) return;
 
   try {
     connectToDB();
 
     const scrapedProduct = await scrapeAmazonProduct(productUrl);
 
-    if(!scrapedProduct) return;
+    if (!scrapedProduct) return;
 
     let product = scrapedProduct;
 
     const existingProduct = await Product.findOne({ url: scrapedProduct.url });
 
-    if(existingProduct) {
+    if (existingProduct) {
       const updatedPriceHistory: any = [
         ...existingProduct.priceHistory,
         { price: scrapedProduct.currentPrice }
@@ -55,7 +55,7 @@ export async function getProductById(productId: string): Promise<ProductType | n
 
     const product = await Product.findOne({ _id: productId });
 
-    if(!product) return null;
+    if (!product) return null;
 
     return product;
   } catch (error) {
@@ -83,7 +83,7 @@ export async function getSimilarProducts(productId: string): Promise<ProductType
 
     const currentProduct = await Product.findById(productId);
 
-    if(!currentProduct) return [];
+    if (!currentProduct) return [];
 
     const similarProducts = await Product.find({
       _id: { $ne: productId },
@@ -100,14 +100,14 @@ export async function addUserEmailToProduct(productId: string, userEmail: string
   try {
     const product = await Product.findById(productId);
 
-    if(!product) {
+    if (!product) {
       console.log('Product not found');
       return;
     }
 
     const userExists = product.users.some((user: User) => user.email === userEmail);
 
-    if(!userExists) {
+    if (!userExists) {
       product.users.push({ email: userEmail });
 
       await product.save();
@@ -116,7 +116,7 @@ export async function addUserEmailToProduct(productId: string, userEmail: string
         title: product.title,
         url: product.url,
       };
-      
+
       try {
         const emailContent = await generateEmailBody(productInfo, "WELCOME");
         await sendEmail(emailContent, [userEmail]);
