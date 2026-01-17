@@ -47,7 +47,8 @@ const Searchbar = () => {
       setShowScrollPopup(true);
       setTimeout(() => setShowScrollPopup(false), 3500);
     } catch (error) {
-      console.log(error);
+      console.error('Failed to track product:', error);
+      alert('Could not track this product right now. Please check the link and try again.');
     } finally {
       setIsLoading(false);
     }
